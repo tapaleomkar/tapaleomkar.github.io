@@ -51,7 +51,7 @@ img{max-width:100%;height:auto;display:block}
 .job li::before{content:"";position:absolute;left:3px;top:4px;width:7px;height:13px;border:solid var(--red);border-width:0 3px 3px 0;transform:rotate(40deg)}
 
 .lands{background:var(--tint)}
-.lands ul{display:flex;flex-wrap:wrap;gap:4px 34px;font:700 clamp(32px,5.2vw,66px)/1.15 "Familjen Grotesk",sans-serif;letter-spacing:-.02em;color:var(--pen)}
+.lands ul:not(#found){display:flex;flex-wrap:wrap;gap:4px 34px;font:700 clamp(32px,5.2vw,66px)/1.15 "Familjen Grotesk",sans-serif;letter-spacing:-.02em;color:var(--pen)}
 .lands p{margin-top:26px;color:var(--soft)}
 
 .lead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;margin-bottom:56px}
@@ -75,24 +75,60 @@ img{max-width:100%;height:auto;display:block}
 .end .more a{display:inline-flex;align-items:center;min-height:44px}
 .end small{display:block;margin-top:40px;font-size:14px;color:#b3bbe3}
 
-@media(max-width:820px){
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,#knight:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#knight{cursor:pointer;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.ask{display:flex;margin-top:28px;background:#fff;border-radius:6px;padding:6px}
+.ask input{flex:1;border:0;background:none;color:#10163a;font-size:17px;min-height:46px;padding:0 12px}
+.ask input::placeholder{color:#5a618a}
+.ask button,.run{border:0;border-radius:4px;background:#ff5436;color:#10163a;font-weight:700;min-height:46px;padding:0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--pen);background:none;color:var(--pen)}
+.chips button:hover{background:var(--tint)}
+.hero .chips button{border-color:#a9b9ff;background:#1d3bd1;color:#fff}.hero .chips button:hover{background:#10163a}
+#reply{background:#10163a;border-radius:6px;padding:16px 18px;margin-top:14px;font-size:17px;min-height:112px;color:#fff}
+.say .note{font-size:14px;margin-top:10px}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.about p+p{margin-top:16px}.about .big{font-size:22px;line-height:1.45}
+.years{display:flex;flex-wrap:wrap;gap:8px}
+.years button{min-height:48px;padding:0 16px;border:2px solid var(--pen);border-radius:4px;background:none;color:var(--pen);font-weight:700}
+.years button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#year{border-top:2px solid var(--ink);margin-top:22px;padding-top:20px;min-height:170px}#year p{margin-top:10px}
+.posts{margin-top:28px;border-bottom:2px solid var(--ink)}.posts details{border-top:2px solid var(--ink)}
+.posts summary{cursor:pointer;padding:18px 0;font:700 clamp(19px,2.2vw,25px)/1.25 "Familjen Grotesk",sans-serif}.posts summary:hover{color:var(--pen)}
+.posts summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}.posts details p{padding:0 0 22px 22px}
+.demo+.demo{margin-top:72px}.demo>p{margin:10px 0 22px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px}
+.sides h4{margin:0 0 8px;font-size:17px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row input{width:100%;min-height:44px;text-align:right;font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:4px;padding:0 10px}
+.row small{font-size:14px;color:var(--soft);display:block}.row b.ok{color:var(--pen)}.row b.bad{color:light-dark(#b82a10,#ff8a73)}
+.row b{font-size:14px;grid-column:1/-1;min-height:21px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.bar .plain{min-height:46px;padding:0 18px;border:2px solid var(--pen);border-radius:4px;background:none;color:var(--pen);font-weight:700}
+#found{margin-top:20px;min-height:84px}#found li{padding:4px 0}
+.type{display:flex;gap:8px}.type input{flex:1;min-height:48px;font-size:17px;padding:0 14px;border:2px solid var(--pen);border-radius:4px;background:var(--bg);color:var(--ink)}
+#card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;background:var(--blue);color:#fff;border-radius:6px;padding:22px;margin:20px 0 0}
+#card dt{font-size:14px;color:#d5ddff}#card dd{margin:2px 0 0;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:820px){.about,.sides{grid-template-columns:minmax(0,1fr)}#card{grid-template-columns:1fr 1fr}
+
 .hero{min-height:0}.hero nav{gap:0 20px}.hero nav a:first-child{width:100%}
 .hero svg{position:relative;order:3;-webkit-mask-image:none;mask-image:none;width:calc(100% + 2*max(5vw,18px));margin-inline:calc(-1*max(5vw,18px));height:380px}
 .say{padding-block:20px 10px}.say>*{max-width:560px}
 .job,.lead,.apps,.cols,.skills{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#knight{transition:none}}
 </style>
 </head>
 <body>
 <header class="hero">
-<nav aria-label="Main"><a href="#top" id="top">Omkar Tapale</a><a href="#work">Work</a><a href="#built">Projects</a><a href="#creds">Credentials</a><a href="#contact">Contact</a></nav>
-<svg viewBox="0 0 760 780" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="A white chess knight on a board, with a red audit tick on the square ahead of it">
+<nav aria-label="Main"><a href="#top" id="top">Omkar Tapale</a><a href="#about">About</a><a href="#lab">Try it</a><a href="#work">Work</a><a href="#built">Projects</a><a href="#contact">Contact</a></nav>
+<svg viewBox="0 0 760 780" preserveAspectRatio="xMaxYMax meet" aria-label="A white chess knight on a board">
 <defs>
 <pattern id="board" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="matrix(104 46 -104 46 400 400)"><path fill="#3f5cf0" d="M0 0h2v2H0z"/><path fill="#d9e1ff" d="M0 0h1v1H0zM1 1h1v1H1z"/></pattern>
 <path id="kn" d="M122 474C120 392 196 356 204 268C176 292 146 288 122 312C106 330 80 332 62 314C44 294 48 270 66 246C90 214 94 192 106 162C114 138 130 120 148 108L142 50L190 90C278 90 336 160 342 270C346 350 324 410 330 474Z"/>
 <clipPath id="kc"><use href="#kn"/></clipPath>
 </defs>
 <path fill="url(#board)" d="M400 308L1400 750V1200H-600V750Z"/>
+<g id="knight" role="button" tabindex="0" aria-label="Move the knight">
 <path fill="#1430ad" opacity=".55" d="M330 640L700 560C760 552 800 590 760 620L520 716Z"/>
 <g transform="translate(196 90) scale(1.12)">
 <use href="#kn" fill="#fff"/>
@@ -101,19 +137,46 @@ img{max-width:100%;height:auto;display:block}
 <path fill="#fff" d="M104 474H346Q358 474 358 488T346 502H104Q92 502 92 488T104 474Z"/><path fill="#b9c6ff" d="M256 474H346Q358 474 358 488T346 502H256Z"/>
 <path fill="#fff" d="M84 502H366Q384 516 384 548Q225 588 66 548Q66 516 84 502Z"/><path fill="#b9c6ff" d="M262 502H366Q384 516 384 548Q330 564 268 568Z"/>
 </g>
+</g>
 <path d="M162 676l34 30 66-74" fill="none" stroke="#ff5436" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 <div class="say">
-<h1>Omkar Tapale, Chartered Accountant</h1>
-<p>I close the books for companies in several countries, and I build the software I wish finance teams had. Based in Pune, India.</p>
-<div class="go"><a href="#work">See my work</a><a href="#contact">Get in touch</a></div>
+<h1>I'm Omkar, a Chartered Accountant who builds with AI</h1>
+<p>Seven countries' books, and a growing set of tools I made myself. Ask me something.</p>
+<form class="ask" id="ask"><input id="q" aria-label="Ask about Omkar" placeholder="What have you built?" autocomplete="off"><button>Ask</button></form>
+<div class="chips" id="qs"></div>
+<p id="reply" aria-live="polite">I spent my early career auditing banks and listed companies, then ran the monthly close for overseas subsidiaries. Now I also write software that takes on the repetitive parts.</p>
+<p class="note">Answers are written by me and matched in your browser. You can move the knight too.</p>
 </div>
 </header>
 
 <main>
+<section class="band" id="about"><div class="in">
+<h2>About me</h2>
+<div class="about"><div>
+<p class="big">I decided to become a Chartered Accountant in 9th standard. No one in my family was one, but I liked numbers and logic, so I followed that path.</p>
+<p>I trained at G. D. Apte &amp; Co., auditing banks, companies and trusts. At SRBC &amp; Co., an EY-affiliated firm, I worked on listed companies, real estate, hotels and fintech. At Persistent Systems I moved to the other side of the table and owned the books of subsidiaries across several countries.</p>
+<p>In 2026 I completed both levels of ICAI's AI course for Chartered Accountants. Since then I have been turning finance problems into working apps, using AI tools to build them and an auditor's habits to check them.</p>
+<p>Away from work I play chess. I have a FIDE rating, and I built my own coach.</p>
+</div><div><div class="years" id="years" role="group" aria-label="Choose a year"></div><div id="year" aria-live="polite"></div></div></div>
+</div></section>
+
+<section class="band lands" id="lab"><div class="in">
+<h2>Try how I automate</h2>
+<div class="demo"><h3>Reconcile the books with the bank</h3>
+<p>Run the check, then change any amount and run it again. The figures are samples.</p>
+<div class="sides"><div><h4>Books</h4><div id="books"></div></div><div><h4>Bank</h4><div id="bank"></div></div></div>
+<div class="bar"><button class="run" id="run">Run reconciliation</button><button class="plain" id="reset">Reset</button></div>
+<ul id="found" aria-live="polite"><li>Ten entries waiting to be checked.</li></ul></div>
+<div class="demo"><h3>Turn a sentence into a task</h3>
+<p>A small version of the rule-based parser inside Company OS, my employee management app.</p>
+<div class="type"><input id="say" aria-label="Type a request" autocomplete="off" value="Add task: submit GST report by Friday, high priority"></div>
+<div class="chips" id="egs"></div><dl id="card" aria-live="polite"></dl></div>
+</div></section>
+
 <section class="band" id="work"><div class="in">
 <h2>Work since 2019</h2>
-<article class="job"><div><div class="when">Sep 2024 to Dec 2026</div><h3>Persistent Systems</h3><div class="role">Senior Executive, Finance</div></div>
+<article class="job"><div><div class="when">Sep 2024 to Dec 2026</div><h3>Persistent Systems</h3><div class="role">Senior Executive, Finance<br>Promoted January 2026</div></div>
 <ul>
 <li>Owned the books, reporting and statutory compliance for five subsidiaries, and ran their full monthly close.</li>
 <li>Prepared quarterly financial statements under Ind AS and kept local statutory books in agreement with group books.</li>
@@ -134,7 +197,7 @@ img{max-width:100%;height:auto;display:block}
 </ul></article>
 </div></section>
 
-<section class="band lands"><div class="in">
+<section class="band" style="padding-top:0"><div class="in lands" style="background:none">
 <h2>Seven countries' books</h2>
 <ul><li>India</li><li>Sri Lanka</li><li>Germany</li><li>China</li><li>Poland</li><li>Mexico</li><li>Australia</li></ul>
 <p>Subsidiaries I have handled reporting and compliance for at Persistent Systems.</p>
@@ -146,7 +209,7 @@ img{max-width:100%;height:auto;display:block}
 <div><h3>Gambit Coach</h3><p>A free chess coach that learns from your own games. Enter a Chess.com or Lichess username and the Stockfish engine finds where you lose points, then turns those mistakes into training.</p><p>It includes short lessons, an opening trainer and more than 2,700 puzzles. No sign-up needed.</p><p><a href="https://gambit-coach.planner-9c8683.workers.dev/"><b>Try Gambit Coach</b></a></p></div></div>
 <div class="apps">
 <div><h3>Company OS</h3><p>An employee management system with attendance, leave, tasks, exits and role-based access. You can type a task in plain English and it gets filed. My capstone for ICAI's AI course.</p><p class="with">Python, FastAPI, SQLite. Runs as a Windows app.</p></div>
-<div><h3>PLI BOE Analyser</h3><p>Reads folders of customs Bill of Entry PDFs and produces an imported-content working in Excel for the PLI scheme, with validation checks and an audit trail. Works fully offline.</p><p class="with">Python. Runs as a Windows app.</p></div>
+<div><h3>PLI BOE Analyser</h3><p>Reads folders of customs Bill of Entry PDFs and produces an imported-content working in Excel for the PLI scheme, with an audit trail. Tested on 3,018 generated sample documents with no mismatches. Works offline.</p><p class="with">Python. Runs as a Windows app.</p></div>
 <div><h3>Saarthi</h3><p>A personal daily planner for tasks, routine, habits, health and money. It works offline, syncs between devices and sends reminders even when closed.</p><p class="with">React, TypeScript, Cloudflare. Private app.</p></div>
 </div>
 <p style="margin-top:36px;color:var(--soft)">I build with AI-assisted development, using tools such as Claude.</p>
@@ -160,7 +223,20 @@ img{max-width:100%;height:auto;display:block}
 <div><h3>Recognition</h3><ul><li>Top Talent Award, two years running<span>Persistent Systems, FY2025 and FY2026</span></li><li>Bronze Medal, 17th National Science Olympiad<span>Science Olympiad Foundation</span></li><li>NCC Certificate, A grade<span>National Cadet Corps</span></li><li>FIDE-rated chess player</li></ul></div>
 </div></div></section>
 
-<section class="band"><div class="in">
+<section class="band" id="writing"><div class="in">
+<h2>Finance, explained simply</h2>
+<p>I write on LinkedIn for finance teams, sometimes with fellow Chartered Accountants. Open a question for the short answer.</p>
+<div class="posts">
+<details open><summary>Why can a company receive ₹12 lakh and report only ₹1 lakh?</summary><p>For an annual software plan, revenue is earned month by month as access is provided. The rest waits on the balance sheet as a contract liability.</p></details>
+<details><summary>What will Ind AS 118 change in the P&amp;L?</summary><p>It proposes operating, investing and financing categories and new required subtotals. Net profit stays the same; how it is presented changes.</p></details>
+<details><summary>Is "12% over budget" an explanation?</summary><p>No, it only repeats the number. Good commentary says what happened, why, the impact and the action.</p></details>
+<details><summary>Where should a cash flow forecast start?</summary><p>From the actual reconciled bank balance. One wrong opening figure spoils the whole forecast.</p></details>
+<details><summary>Why do month-end problems start before month-end?</summary><p>Many begin in ERP master data: unmapped cost centres, duplicate vendors or new ledger codes nobody checked. Clean data is also what makes automation and AI work.</p></details>
+</div>
+<p style="margin-top:28px"><a href="https://www.linkedin.com/in/omkar-tapale/recent-activity/all/"><b>Read my posts on LinkedIn</b></a></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
 <h2>What I work with</h2>
 <div class="skills">
 <div><h3>Reporting</h3><p>Ind AS and IFRS, month-end close, consolidation support, intercompany and FX accounting, leases, variance analysis</p></div>
@@ -176,5 +252,76 @@ img{max-width:100%;height:auto;display:block}
 <div class="more"><a href="https://www.linkedin.com/in/omkar-tapale">LinkedIn</a><a href="https://github.com/tapaleomkar">GitHub</a></div>
 <small>© 2026 Omkar Tapale. Pune, India.</small>
 </div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* knight: legal L-shaped moves, out and back */
+const spots=[[0,0],[-104,-138],[0,0],[104,-138]];let at=0;
+const hop=()=>{at=(at+1)%4;$('knight').style.transform=`translate(${spots[at][0]}px,${spots[at][1]}px)`};
+$('knight').onclick=hop;$('knight').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hop()}};
+
+/* questions */
+const A=[
+['What have you built?',/built|build|project|app|software|tool|gambit|saarthi|company os|code/,'Gambit Coach, a free chess trainer. Company OS, an employee management app. PLI BOE Analyser, which reads customs PDFs into Excel. And Saarthi, my own daily planner.'],
+['How do you use AI?',/\bai\b|automat|claude|chatgpt|gemini|copilot|machine/,'To speed up reconciliations, write up procedures, automate repetitive Excel work and build whole apps. I check the output the way I would check an audit file.'],
+['Where have you worked?',/work|job|experience|career|company|persistent|srbc|ey\b|apte/,'Persistent Systems from Sep 2024 to Dec 2026, SRBC & Co. from Oct 2022 to May 2024, and G. D. Apte & Co. from Sep 2019 to Sep 2022.'],
+['Are you any good at chess?',/chess|hobb|fide|interest/,'Good enough to have a FIDE rating, and curious enough about my mistakes to build an app that studies them.'],
+['',/contact|email|hire|reach|linkedin|phone|talk/,'Email me at tapaleomkar@gmail.com or find me on LinkedIn. Both links are at the foot of this page.'],
+['',/study|education|degree|qualif|certif|\bca\b|college|nism/,'I cleared all three CA levels at the first attempt and have a B.Com from Savitribai Phule Pune University, plus ICAI AI, NISM and IRDA certifications.'],
+['',/write|post|blog|article/,'I write on LinkedIn about reporting, Ind AS, variance analysis, cash flow and ERP data. There is a sample further down this page.'],
+['',/award|achiev|talent|medal/,'Top Talent Award at Persistent Systems in FY2025 and FY2026, and a bronze medal in the 17th National Science Olympiad.'],
+['',/skill|excel|sap|oracle|erp|tally|python/,'Ind AS and IFRS reporting, Oracle Fusion, SAP, Tally, and Excel with VBA and Power Query. I also build Python and web apps with AI-assisted development.'],
+['',/where|live|based|location|language|pune/,'I am based in Pune, India, and speak English, Hindi and Marathi.'],
+['',/who|about|yourself|hello|^hi\b/,'I am a Chartered Accountant from Pune who has audited companies, run the monthly close for overseas subsidiaries, and now builds finance tools.']];
+const answer=q=>{const t=q.toLowerCase().trim();if(!t)return;const m=A.find(a=>a[0].toLowerCase()===t)||A.find(a=>a[1].test(t));
+$('reply').textContent=m?m[2]:"I haven't written an answer for that one. Try my work, projects, skills, education or chess, or email me.";hop()};
+$('ask').onsubmit=e=>{e.preventDefault();answer($('q').value||$('q').placeholder)};
+A.filter(a=>a[0]).forEach(a=>{const b=el('button',a[0]);b.type='button';b.onclick=()=>{$('q').value=a[0];answer(a[0])};$('qs').append(b)});
+
+/* years */
+const Y=[['9th std','An early decision','Chose to become a Chartered Accountant while still at school, with no CA in the family to ask.'],['2018','Two courses at once','Started Chartered Accountancy with ICAI and a B.Com at MES Garware College of Commerce, Pune.'],
+['2019','First audits','Joined G. D. Apte & Co. as an article assistant, working on bank, company and trust audits.'],
+['2022','Qualified','Became a Chartered Accountant, clearing every level at the first attempt, and joined SRBC & Co.'],
+['2024','From auditor to owner of the books','Joined Persistent Systems to run reporting and compliance for its subsidiaries.'],
+['2025','Top Talent','Recognised as Top Talent at Persistent for FY2025, and again the following year.'],
+['2026','Promoted, and shipping software','Promoted to Senior Executive in January. Completed ICAI AI Levels 1 and 2, then built Company OS, Gambit Coach, PLI BOE Analyser and Saarthi.']];
+const pick=i=>{[...$('years').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('year').replaceChildren(el('h3',Y[i][1]),el('p',Y[i][2]))};
+Y.forEach((y,i)=>{const b=el('button',y[0]);b.onclick=()=>pick(i);$('years').append(b)});pick(6);
+
+/* reconciliation */
+const D={books:[['INV-104',10,84500],['INV-105',11,120000],['INV-106',12,45250],['INV-107',15,18900],['INV-108',18,64000]],
+bank:[['INV-104',10,84500],['NEFT 7731',12,120000],['INV-106',12,45520],['INV-107',16,18900],['Bank charges',18,590]]};
+const inr=n=>'₹'+n.toLocaleString('en-IN');let R,turn=0;
+const fill=()=>{turn++;$('run').disabled=false;R={};for(const k of ['books','bank']){$(k).replaceChildren();R[k]=D[k].map(([ref,day,amt])=>{const d=el('div','','row'),n=el('div',ref),i=el('input',''),b=el('b','');n.append(el('small',day+' Dec'));
+i.id=k+'-'+ref.replace(/\W/g,'');i.inputMode='numeric';i.value=amt.toLocaleString('en-IN');i.setAttribute('aria-label',`${ref} amount in ${k}`);d.append(n,i,b);$(k).append(d);return{ref,day,i,b}})}
+$('found').replaceChildren(el('li','Ten entries waiting to be checked.'))};
+const match=(B,K)=>{const out=[],left=new Set(K);
+for(const b of B){const k=K.find(k=>left.has(k)&&k.ref===b.ref);if(!k)continue;left.delete(k);b.k=k;const d=Math.abs(b.amt-k.amt);
+out.push(d?[b,k,0,'Differs by '+inr(d),`${b.ref} differs by ${inr(d)}.`+(d%9===0?' The gap divides by 9, so two digits may be swapped.':'')]:[b,k,1,'Matched'])}
+for(const b of B.filter(b=>!b.k)){const k=[...left].find(k=>k.amt===b.amt&&Math.abs(k.day-b.day)<=3);if(k){left.delete(k);out.push([b,k,1,'Matched on amount and date',`${b.ref} and ${k.ref} have different references but the same amount, close in date. Confirm.`])}
+else out.push([b,null,0,'Not in bank',`${b.ref} for ${inr(b.amt)} is in the books but not the bank. Follow up payment.`])}
+for(const k of left)out.push([null,k,0,'Not in books',`${k.ref} of ${inr(k.amt)} needs an entry in the books.`]);return out};
+$('run').onclick=async()=>{const my=++turn,rd=r=>({ref:r.ref,day:r.day,b:r.b,i:r.i,amt:Number(r.i.value.replace(/[₹,\s]/g,''))});const B=R.books.map(rd),K=R.bank.map(rd),all=[...B,...K];
+all.forEach(r=>r.b.textContent='');const bad=all.find(r=>r.i.value.trim()===''||!Number.isFinite(r.amt));if(bad){$('found').replaceChildren(el('li',`Enter a number for ${bad.ref}.`));bad.i.focus();return}
+$('run').disabled=true;$('found').replaceChildren(el('li','Checking references, amounts and dates.'));const out=match(B,K);
+for(const [b,k,ok,t] of out){if(!calm)await new Promise(r=>setTimeout(r,260));if(my!==turn)return;for(const x of [b,k])if(x){x.b.textContent=t;x.b.className=ok?'ok':'bad'}}
+const m=out.filter(o=>o[2]).length;$('found').replaceChildren(el('li',`${m} matched, ${out.length-m} to look into.`),...out.filter(o=>o[4]).map(o=>el('li',o[4])));$('run').disabled=false};
+$('reset').onclick=fill;fill();
+
+/* sentence to task */
+const days=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'],mon=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const when=t=>{const n=new Date();n.setHours(0,0,0,0);let m;if(/\btoday\b/.test(t))return n;if(/\btomorrow\b/.test(t)){n.setDate(n.getDate()+1);return n}
+if(m=t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/)){const M=mon.indexOf(m[2]),d=new Date(n.getFullYear(),M,+m[1]);if(d.getMonth()!==M)return null;if(d<n)d.setFullYear(d.getFullYear()+1);return d}
+const i=days.findIndex(d=>new RegExp('\\b'+d+'\\b').test(t));if(i<0)return null;n.setDate(n.getDate()+((i-n.getDay()+7)%7||7));return n};
+const parse=()=>{const t=$('say').value.toLowerCase(),d=when(t);
+const kind=/\b(wfh|work(ing)? from home)\b/.test(t)?'Work from home':/\b(leave|vacation)\b/.test(t)?'Leave request':/\b(meeting|schedule|call with)\b/.test(t)?'Meeting':/\bremind(er)?\b/.test(t)?'Reminder':'Task';
+const pr=/\burgent\b/.test(t)?'Urgent':/\bhigh\b/.test(t)?'High':/\blow\b/.test(t)?'Low':'Medium';
+const rows=t.trim()?[['Type',kind],['Date',d?d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):'Not given'],['Priority',pr],['Next step',d?'Ready to save':'Ask for a date']]:[['Type','Type a request above']];
+$('card').replaceChildren(...rows.map(([a,b])=>{const x=el('div','');x.append(el('dt',a),el('dd',b));return x}))};
+$('say').oninput=parse;['Meeting with auditors tomorrow','I need leave on 14 January','Remind me to post accruals, urgent'].forEach(x=>{const b=el('button',x);b.onclick=()=>{$('say').value=x;parse()};$('egs').append(b)});parse();
+}
+</script>
 </body>
 </html>
