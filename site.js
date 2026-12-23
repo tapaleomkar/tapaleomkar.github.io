@@ -11,6 +11,7 @@ const S=[ // label, hi, mr, kind, link, extra words
 ['Task demo','टास्क डेमो','टास्क डेमो','Page','./#lab','try automation ai sentence'],
 ['Finance notes','फ़ाइनेंस की बातें','फायनान्सच्या गोष्टी','Page','./#writing','ind as writing posts'],
 ['My LinkedIn posts','मेरी LinkedIn पोस्ट','माझ्या LinkedIn पोस्ट','Page','posts.html','blog articles writing linkedin'],
+['My certificates','मेरे प्रमाणपत्र','माझी प्रमाणपत्रे','Page','certificates.html','verify credential nism icai irdai licence education'],
 ['Résumé','रेज़्यूमे','रेझ्युमे','Page','resume.html','resume cv pdf'],
 ['Book a meeting','मीटिंग बुक करें','मीटिंग बुक करा','Page','./#meet','appointment call schedule mentor guidance placement student career connect'],
 ['Write to Omkar','Omkar को लिखें','Omkar ला लिहा','Page','./#contact','email mail contact linkedin message hire'],
