@@ -1,5 +1,5 @@
 /* newest page when online, saved copy when not */
-const NAME='omkar-3',CORE=['./','index.html','tools.html','templates.html','posts.html','certificates.html','resume.html','site.css','site.js','manifest.webmanifest','assets/icon-192.png'];
+const NAME='omkar-4',CORE=['./','index.html','tools.html','templates.html','posts.html','certificates.html','break.html','resume.html','site.css','site.js','chess.js','games.js','manifest.webmanifest','assets/icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('omkar-')&&n!==NAME).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
